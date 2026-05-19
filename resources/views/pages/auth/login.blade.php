@@ -5,23 +5,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Document</title>
+    <title>Вход в систему</title>
 </head>
 
 <body>
-    <form action="" method="POST">
+    <h1>Вход в систему</h1>
+    <form action="{{ route('login.store') }}" method="POST">
         @csrf
-        @method('POST')
-        <div class="flex flex-col gap-1">
-            <label for="">Email</label>
-            <input type="text" name="email">
+        <div>
+            <label for="email">Email</label>
+            <input type="email" name="email" class="border" placeholder="Введите почту...">
+            @error('email')
+                <span class="text-[12px] text-red-600">{{ $message }}</span>
+            @enderror
         </div>
-        <div class="flex flex-col gap-1">
-            <label for="">Пароль</label>
-            <input type="password" name="password">
+        <div>
+            <label for="password">Пароль</label>
+            <input type="password" name="password" class="border" placeholder="Введите пароль...">
+            @error('password')
+                <span class="text-[12px] text-red-600">{{ $message }}</span>
+            @enderror
         </div>
         <button type="submit">Войти</button>
     </form>
+    <div>
+        <span>Нет аккаунта?</span>
+        <a href="{{ route('register.create') }}">Перейти к регистрации</a>
+    </div>
 </body>
 
 </html>

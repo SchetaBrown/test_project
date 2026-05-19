@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -12,6 +13,14 @@ class DatabaseSeeder extends Seeder
 
     public function run(): void
     {
+        User::create([
+            'login' => 'test',
+            'email' => 'test@gmail.com',
+            'phone' => '79998887766',
+            'password' => 'password123',
+            'role' => 'client',
+        ]);
+
         $this->call([
             CategorySeeder::class,
             BrandSeeder::class,
